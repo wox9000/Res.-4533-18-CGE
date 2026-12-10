@@ -1,11 +1,20 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resolución 4533/18 CGE — Portal de planillas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="escolar.css">
 <style>
+/* De escolar.css se usan solo los colores y la barra. Esto devuelve todo lo demás a como estaba:
+   las hojas (.page), sus imágenes y los campos superpuestos no deben moverse. */
+:root{color-scheme:light}body{line-height:normal;color:revert}*{min-width:revert}:focus-visible{outline:revert;outline-offset:revert}
+button,input,select,textarea{font:revert;color:revert}main{display:revert;gap:revert;padding:revert}h2{font-size:revert;margin:revert;line-height:revert}
+@media (prefers-color-scheme:dark){.barra,.com{color-scheme:dark}}
 :root{--pw:820px}*{box-sizing:border-box}
-body{margin:0;background:#4b4f54;font-family:system-ui,Arial,sans-serif}
-.bar{position:sticky;top:0;z-index:50;background:#1e293b;color:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bar b{margin-right:6px}.bar select,.bar button{padding:6px 10px;border-radius:6px;border:1px solid #475569;background:#334155;color:#fff;font-size:13px;cursor:pointer}
-.bar .p{background:#2563eb;border:0}.bar .d{background:#b91c1c;border:0}.bar span{font-size:12px;opacity:.8}
+body{margin:0;background:var(--bg);font-family:system-ui,Arial,sans-serif}
+/* Barra superior: franja celeste y botones de escolar.css */
+.barra{position:sticky;top:0;z-index:50;background:var(--band);color:var(--ink);padding:8px max(2vw,14px);display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line);font:16px/1.3 "Public Sans",system-ui,sans-serif}
+.barra b{margin-right:6px;font-weight:800}.barra select,.barra button{min-height:44px;padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1.2 "Public Sans",system-ui,sans-serif;cursor:pointer}
+.barra .p{background:var(--blue);border-color:var(--blue);color:#fff}.barra .d{border-color:var(--red);color:var(--red)}.barra span{font-size:13px;color:var(--mute)}
+@media (prefers-color-scheme:dark){.barra .p{color:#0f1519}}
 .wrap{display:flex;flex-direction:column;align-items:center;gap:22px;padding:20px 0 60px}
 .page{position:relative;width:var(--pw);aspect-ratio:1217/1729;background:#fff;box-shadow:0 6px 20px #0008}
 .page>img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -13,13 +22,14 @@ body{margin:0;background:#4b4f54;font-family:system-ui,Arial,sans-serif}
 .page textarea{padding-top:.3%;line-height:1.25}
 .page :is(input,textarea):hover{background:rgba(37,99,235,.14)}.page :is(input,textarea):focus{background:rgba(250,204,21,.28)}
 body.clean .page :is(input,textarea){background:transparent!important}body.clean .tg:hover{background:none}
-.com{background:#e2e8f0;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;font-size:12px}.com label{display:flex;flex-direction:column;gap:2px;color:#334155;font-weight:600}.com input{padding:6px 8px;border:1px solid #94a3b8;border-radius:5px;font-size:14px;width:min(180px,42vw)}.com i{font-style:normal;color:#475569;max-width:260px;font-weight:400}
+.com{background:var(--card);border-bottom:1px solid var(--line);padding:8px max(2vw,14px);font-family:"Public Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;font-size:12px}.com label{display:flex;flex-direction:column;gap:2px;color:var(--mute);font-weight:600}.com input{padding:8px 10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px;width:min(180px,42vw)}.com i{font-style:normal;color:var(--mute);max-width:260px;font-weight:400}
 .tg{position:absolute;cursor:pointer;border-radius:3px}.tg:hover{background:rgba(37,99,235,.18)}.tg.on.s::after{content:"";position:absolute;left:-1%;right:-1%;top:52%;border-top:calc(var(--pw)*.0032) solid #0a2a8a}.tg.on.u::after{content:"";position:absolute;left:0;right:0;bottom:-6%;border-top:calc(var(--pw)*.0035) solid #0a2a8a}.tg.on.x::after{content:"X";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0a2a8a;font:700 calc(var(--pw)*.022) Arial}
 .pb{position:absolute;top:6px;right:-6px;transform:translateX(100%);display:flex;flex-direction:column;gap:4px}
 .pb button{font-size:12px;padding:4px 8px;border:0;border-radius:5px;background:#e2e8f0;cursor:pointer;white-space:nowrap}
 @media(max-width:1100px){.pb{position:static;transform:none;flex-direction:row;position:absolute;top:-26px;right:0}}
 .activity-summary{width:min(100%,820px);padding:14px 16px;background:#fff;border-left:5px solid #2563eb;border-radius:8px;line-height:1.5;color:#172033}
-.landing{min-height:100vh;padding:clamp(24px,6vw,72px) 20px 48px;background:#f1f5f9;color:#172033}
+/* La portada queda siempre en claro (sus tarjetas son blancas): solo cambia el fondo */
+.landing{color-scheme:light;--bg:#f4f6f8;--blue:#1d5d7a;min-height:100vh;padding:clamp(24px,6vw,72px) 20px 48px;background:var(--bg);color:#172033}
 .site-footer{width:min(100%,1040px);margin:44px auto 0;padding:20px 0 0;border-top:1px solid #cbd5e1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:#475569;font-size:.9rem}
 .site-footer nav{display:flex;flex-wrap:wrap;gap:10px}
 .site-footer a{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#1e40af;font-weight:650;text-decoration:none}
@@ -35,17 +45,17 @@ body.clean .page :is(input,textarea){background:transparent!important}body.clean
 .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;max-width:780px;margin:.6rem 0 1rem}.hero p{font-size:1.1rem;line-height:1.55;max-width:700px;color:#475569}
 .role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.role-card{display:flex;flex-direction:column;align-items:flex-start;padding:22px;border:1px solid #dbe3ee;border-radius:16px;background:#fff;box-shadow:0 4px 16px #0f172a0b;min-height:265px}
 .role-card .icon{font-size:2rem}.role-card h2{font-size:1.25rem;margin:14px 0 8px}.role-card p{color:#475569;line-height:1.5;margin:0 0 18px;flex:1}.role-card button,.next-child{border:0;border-radius:9px;background:#1d4ed8;color:white;font-weight:700;padding:12px 16px;font-size:1rem;cursor:pointer;min-height:46px}.family-note{width:min(100%,1040px);margin:18px auto 0;padding:14px 16px;background:#e0f2fe;border-radius:10px;color:#164e63;line-height:1.5}
-.bar{display:none}.bar button#back{background:#475569;border:0}.bar .next-child{background:#15803d}.page[hidden]{display:none!important}
+.barra{display:none}.barra .next-child{background:var(--okbg);border-color:var(--okbd);color:var(--ink)}.page[hidden]{display:none!important}
 [hidden]{display:none!important}
 @media(max-width:860px){:root{--pw:calc(100vw - 32px)}}
-@media(max-width:760px){.role-grid{grid-template-columns:1fr}.role-card{min-height:0}.role-card button{width:100%}.bar{gap:6px;padding:8px}.bar button,.bar select{min-height:42px}.bar span{width:100%;font-size:11px}.wrap{padding-top:30px}.pb{top:-27px}}
+@media(max-width:760px){.role-grid{grid-template-columns:1fr}.role-card{min-height:0}.role-card button{width:100%}.barra{gap:6px;padding:8px}.barra button,.barra select{min-height:44px}.barra span{width:100%;font-size:11px}.wrap{padding-top:30px}.pb{top:-27px}}
 @media(max-width:760px){.com{gap:7px;padding:8px}.com label{font-size:11px}.com i{max-width:none;width:100%}}
-@media print{@page{size:A4;margin:0}:root{--pw:210mm}body{background:#fff}.bar,.pb,.site-footer{display:none!important}.com{display:none!important}.tg:hover{background:none}.wrap{display:block;padding:0}
+@media print{@page{size:A4;margin:0}:root{--pw:210mm}body{background:#fff}.barra,.pb,.site-footer{display:none!important}.com{display:none!important}.tg:hover{background:none}.wrap{display:block;padding:0}
 .landing,.activity-summary{display:none!important}
 .page{height:297mm;aspect-ratio:auto;box-shadow:none;page-break-after:always;break-after:page}
 .page :is(input,textarea){background:transparent!important}}
 </style></head><body>
-<main class="landing" id="home"><section class="hero">
+<main class="landing" id="home"><a class="volver" href="https://wox9000.github.io/herramientas-docentes/">← Herramientas docentes</a><section class="hero">
 <div class="eyebrow">Resolución 4533/18 · C.G.E.</div>
 <h1>¿Qué necesitás completar?</h1>
 <p>Elegí tu rol y te llevamos directo a las planillas que corresponden a tu tarea.</p>
@@ -69,7 +79,7 @@ body.clean .page :is(input,textarea){background:transparent!important}body.clean
 <p class="family-note"><strong>Privacidad:</strong> las respuestas quedan guardadas en este navegador y no se envían al colegio. Si compartís el dispositivo, descargá el PDF y después usá “Borrar todo”.</p>
 
 <footer class="site-footer"><span>Autor: Walter Cuesta</span><nav aria-label="Enlaces del autor"><a href="https://github.com/wox9000" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/waltercuesta/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="cafecito-link" href="https://cafecito.app/waldev9000" target="_blank" rel="noopener noreferrer"><img srcset="https://cdn.cafecito.app/imgs/buttons/button_6.png 1x, https://cdn.cafecito.app/imgs/buttons/button_6_2x.png 2x, https://cdn.cafecito.app/imgs/buttons/button_6_3.75x.png 3.75x" src="https://cdn.cafecito.app/imgs/buttons/button_6.png" alt="Invitame un café en cafecito.app"></a></nav></footer></main>
-<div class="bar" id="bar"><b>Res. 4533/18 CGE</b><button id="back" onclick="goHome()">← Inicio</button><button id="nextChild" class="next-child" onclick="newChild()" hidden>Otro hijo/a</button>
+<div class="barra" id="bar"><b>Res. 4533/18 CGE</b><button id="back" onclick="goHome()">← Inicio</button><button id="nextChild" class="next-child" onclick="newChild()" hidden>Otro hijo/a</button>
 <select id="jump"></select>
 <button id="zo">−</button><button id="zi">＋</button>
 <button id="shade" onclick="document.body.classList.toggle('clean');this.textContent=document.body.classList.contains('clean')?'Mostrar sombreado':'Ocultar sombreado'">Ocultar sombreado</button>
